@@ -1,5 +1,5 @@
 # Robots.txt for RL Executive Search (Ricardo Oliveira)
-# https://licenciadorh.com.br
+# https://rlheadhunter.com
 
 User-agent: *
 Allow: /
@@ -28,4 +28,4 @@ User-agent: Google-Extended
 Allow: /
 
 # Sitemap Location
-Sitemap: https://licenciadorh.com.br/sitemap.xml
+Sitemap: https://rlheadhunter.com/sitemap.xml

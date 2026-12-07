@@ -31,7 +31,7 @@
 Companies with talent placed or active hunting: BNP Paribas, Capgemini, Deloitte, Accenture, IBM, CGI, TOTVS, Nubank, Mercado Pago, Stripe, AWS, OpenAI Partners, Google Cloud, Salesforce, SAP, Cisco, and Uber Tech.
 
 ## Direct Links & Resources
-- [Mural de Vagas / Job Board](https://licenciadorh.com.br/#vagas): 547+ curated international positions.
-- [B2B Corporate Briefing](https://licenciadorh.com.br/#b2b): Request an executive shortlist in 14 days.
+- [Mural de Vagas / Job Board](https://rlheadhunter.com/#vagas): 547+ curated international positions.
+- [B2B Corporate Briefing](https://rlheadhunter.com/#b2b): Request an executive shortlist in 14 days.
 - [WhatsApp Direct Contact](https://wa.me/351926527934): Instant messaging with Ricardo Oliveira.
-- [Full LLM Documentation](https://licenciadorh.com.br/llms-full.txt): Detailed structural and organizational data for AI agents.
+- [Full LLM Documentation](https://rlheadhunter.com/llms-full.txt): Detailed structural and organizational data for AI agents.
