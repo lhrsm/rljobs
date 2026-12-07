@@ -3,8 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 import uuid
 
-from .models import JobModel, CandidateApplicationModel, CompanyBriefingModel
-from .data import JOBS_DATABASE
+try:  # pacote (uvicorn backend.main:app, local)
+    from .models import JobModel, CandidateApplicationModel, CompanyBriefingModel
+    from .data import JOBS_DATABASE
+except ImportError:  # módulo solto (Vercel: root backend/, entrypoint main:app)
+    from models import JobModel, CandidateApplicationModel, CompanyBriefingModel
+    from data import JOBS_DATABASE
 
 app = FastAPI(
     title="RL Executive Search API",

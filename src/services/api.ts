@@ -2,7 +2,7 @@ import { Job, CandidateApplication, CompanyBriefing, ApiResponse } from '../type
 import { INITIAL_JOBS } from '../data/jobsData';
 
 const API_BASE = '/api';
-const GOOGLE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz1s_ip_mK_36a99VFT5Ne12UAy55djORqMUl0QPnZug8iB3Y0IS1Z7kq0IpsJ_EedR/exec';
+export const GOOGLE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz1s_ip_mK_36a99VFT5Ne12UAy55djORqMUl0QPnZug8iB3Y0IS1Z7kq0IpsJ_EedR/exec';
 
 export const ApiService = {
   async getJobs(filters?: {

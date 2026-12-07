@@ -15,6 +15,15 @@ export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<ViewMode>('b2b');
   const [isLeadsExportOpen, setIsLeadsExportOpen] = useState(false);
 
+  // Painel de leads (deste navegador): sem botão público; abre só pelo endereço /#painel-leads. O registo central dos
+  // leads é a planilha Google (mentoringService.sendLeadToSheet).
+  useEffect(() => {
+    const openPanel = () => setIsLeadsExportOpen(window.location.hash.toLowerCase() === '#painel-leads');
+    openPanel();
+    window.addEventListener('hashchange', openPanel);
+    return () => window.removeEventListener('hashchange', openPanel);
+  }, []);
+
   // Determina a view inicial a partir da URL (pathname ou hash)
   useEffect(() => {
     const checkRoute = () => {
@@ -74,7 +83,6 @@ export const App: React.FC = () => {
       <Navbar
         currentView={currentView}
         onNavigate={handleNavigate}
-        onOpenLeadsExport={() => setIsLeadsExportOpen(true)}
       />
 
       {/* Main Body */}
@@ -91,7 +99,6 @@ export const App: React.FC = () => {
       {/* Footer corporativo */}
       <Footer
         onNavigate={handleNavigate}
-        onOpenLeadsExport={() => setIsLeadsExportOpen(true)}
       />
 
       {/* Toast notifications */}

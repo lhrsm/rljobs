@@ -1,4 +1,5 @@
 import { MentoringFormData, MentoringLeadSubmission, LeadClassification } from '../types/mentoring';
+import { GOOGLE_WEBHOOK_URL } from './api';
 
 const STORAGE_KEY = 'rl_mentoring_leads';
 
@@ -72,6 +73,8 @@ export function saveMentoringLead(data: MentoringFormData): MentoringLeadSubmiss
     classificationReason: reason,
   };
 
+  sendLeadToSheet(submission);
+
   try {
     const existing = getStoredLeads();
     existing.unshift(submission);
@@ -81,6 +84,42 @@ export function saveMentoringLead(data: MentoringFormData): MentoringLeadSubmiss
   }
 
   return submission;
+}
+
+/**
+ * Envia o lead para a planilha Google do titular (mesmo webhook das candidaturas e briefings), com os campos que a
+ * planilha já usa (fullName, email, phone, jobTitle, coverNote): fica o registo central, visível de qualquer dispositivo.
+ */
+export function sendLeadToSheet(lead: MentoringLeadSubmission): void {
+  if (!GOOGLE_WEBHOOK_URL) return;
+  const coverNote = [
+    `Classificação: ${lead.classificationLabel}`,
+    `Motivo: ${lead.classificationReason}`,
+    `Cargo atual: ${lead.currentRole} (${lead.currentSeniority}, ${lead.yearsExperience} anos)`,
+    `Área: ${lead.professionalArea}`,
+    `País atual: ${lead.currentCountry} | Mercados-alvo: ${(lead.targetMarkets || []).join(', ')}`,
+    `Direito de trabalho: ${lead.workRightTargetMarket} | Documento: ${lead.migrationDocument}`,
+    `Inglês: ${lead.englishLevel} | Salário-alvo: ${lead.targetSalary}`,
+    `Modelo: ${lead.workModel} | Realocação: ${lead.relocationAvailability}`,
+    `Desafio principal: ${lead.mainRelocationChallenge || 'N/A'}`,
+    `Disponibilidade comercial: ${lead.commercialReadiness}`,
+  ].join('\n');
+  try {
+    fetch(GOOGLE_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...lead,
+        trackingId: lead.id,
+        phone: lead.phoneWhatsApp,
+        jobTitle: `[Mentoria] ${lead.classificationLabel}`,
+        coverNote,
+      }),
+    }).catch(err => console.warn('Google Webhook mentoria (aviso):', err));
+  } catch (err) {
+    console.warn('Google Webhook mentoria (aviso):', err);
+  }
 }
 
 export function getStoredLeads(): MentoringLeadSubmission[] {
